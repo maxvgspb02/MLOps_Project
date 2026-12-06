@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   train:
     build: .
@@ -7,3 +5,15 @@ services:
       - .env
     volumes:
       - ./models:/app/models
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    depends_on:
+      train:
+        condition: service_completed_successfully
