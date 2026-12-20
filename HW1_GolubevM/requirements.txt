@@ -8,3 +8,4 @@ scikit-learn==1.9.1
 uvicorn==0.55.0
 mlflow
 pytest
+streamlit
